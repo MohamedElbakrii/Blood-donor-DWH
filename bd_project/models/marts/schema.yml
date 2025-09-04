@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: dim_donor
+    description: "Dimension table for donors"
+    columns:
+      - name: donor_key
+        description: "Primary key for donor dimension"
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_date
+    description: "Dimension table for dates"
+    columns:
+      - name: date_key
+        description: "Primary key for date dimension"
+        tests:
+          - not_null
+          - unique
+
+  - name: fact_donation
+    description: "Fact table for donations"
+    columns:
+      - name: donor_key
+        description: "Foreign key to dim_donor"
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_donor')
+                field: donor_key
+
+      - name: date_key
+        description: "Foreign key to dim_date"
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key

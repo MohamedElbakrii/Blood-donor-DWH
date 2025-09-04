@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: donor_source       # dbt reference name
+    database: BD             # Snowflake database name
+    schema: BD_SCHEMA        # Snowflake schema
+    tables:
+      - name: donor_clean    # Snowflake table name
